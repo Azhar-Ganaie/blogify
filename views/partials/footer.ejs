@@ -1,0 +1,35 @@
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <a class="footer__logo" href="/">blogify</a>
+      <p>A simple, beautiful place to write, share and discover stories.</p>
+    </div>
+
+    <div class="footer__col">
+      <h6 class="footer__heading">Explore</h6>
+      <ul class="footer__links">
+        <li><a href="/">Home</a></li>
+        <% if (locals.user) { %>
+        <li><a href="/blog/add-new">Add Blog</a></li>
+        <li><a href="/blog/user/<%= user._id %>">My Blogs</a></li>
+        <% } %>
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h6 class="footer__heading">Account</h6>
+      <ul class="footer__links">
+        <% if (locals.user) { %>
+        <li><a href="/user/logout">Logout</a></li>
+        <% } else { %>
+        <li><a href="/user/signup">Create Account</a></li>
+        <li><a href="/user/login">Login</a></li>
+        <% } %>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <p>&copy; <%= new Date().getFullYear() %> blogify. All rights reserved.</p>
+  </div>
+</footer>

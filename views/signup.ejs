@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <%- include("./partials/head") %>
+    <title>login</title>
+  </head>
+  <body>
+    <%- include("./partials/navbar") %>
+    <main class="page page--narrow">
+      <div class="form-card">
+        <h1 class="form-card__title">Create your account</h1>
+        <p class="form-card__subtitle">Join blogify in less than a minute.</p>
+        <form action="/user/signup" method="POST" enctype="multipart/form-data">
+          <div class="form-group">
+            <label for="fullName" class="form-label">Name</label>
+            <input
+              type="text"
+              class="form-control"
+              id="fullName"
+              aria-describedby="emailHelp"
+              name="fullName"
+              placeholder="Your full name"
+            />
+          </div>
+          <div class="form-group">
+            <label for="email" class="form-label">Email address</label>
+            <input
+              type="email"
+              class="form-control"
+              id="email"
+              aria-describedby="emailHelp"
+              name="email"
+              placeholder="you@example.com"
+            />
+            <div id="emailHelp" class="form-text">
+              We'll never share your email with anyone.
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="password" class="form-label">Password</label>
+            <input
+              type="password"
+              class="form-control"
+              id="password"
+              name="password"
+              placeholder="Choose a password"
+            />
+          </div>
+          <div class="form-group">
+            <label for="profileImage" class="form-label">Profile image</label>
+            <input
+              type="file"
+              class="form-control"
+              id="profileImage"
+              name="profileImage"
+            />
+          </div>
+          <button type="submit" class="btn btn--primary btn--block">Signup</button>
+        </form>
+        <% if (locals.msg) { %>
+          <div class="alert alert--error" role="alert">
+              <%= msg %>
+          </div>
+        <% } %>
+        <div class="form-footer">
+          <small>already Registered?</small>
+          <a href="/user/login" class="btn">Login</a>
+        </div>
+      </div>
+    </main>
+    <%- include("./partials/footer") %>
+    <%- include("./partials/scripts") %>
+  </body>
+</html>

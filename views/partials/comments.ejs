@@ -1,0 +1,28 @@
+<div class="comments">
+<h3 class="comments__title"><%= allComments.length %> Comments</h3>
+<div class="comment-form-wrap">
+  <img class="avatar avatar--sm" src="<%= user.profileImage %>" alt="" />
+  <form class="comment-form" action="/blog/<%= blog._id %>" method="POST">
+    <input
+      class="comment-input"
+      type="text"
+      name="comment"
+      placeholder="Add a comment ..."
+    />
+    <button type="submit">Add</button>
+  </form>
+</div>
+<div class="comment-list">
+<% allComments.forEach(comment => { %>
+  <div class="comment-item">
+    <div class="comment-item__head">
+      <img class="avatar avatar--sm" src="<%= comment.createdBy.profileImage %>" alt="" />
+      <p class="userName"><%= comment.createdBy.fullName %></p>
+    </div>
+    <div class="comment-item__body">
+      <%= comment.commentBody %>
+    </div>
+  </div>
+<% }) %>
+</div>
+</div>

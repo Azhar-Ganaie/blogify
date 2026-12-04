@@ -1,0 +1,68 @@
+<nav class="navbar">
+  <div class="navbar__inner">
+    <a class="navbar__brand" href="/">blogify</a>
+
+    <div class="navbar__actions">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+        </svg>
+      </button>
+      <% if (locals.user) { %>
+      <a class="navbar__avatar" href="/blog/user/<%= user._id %>" title="<%= user.fullName %>" aria-label="My profile">
+        <img src="<%= user.profileImage %>" alt="<%= user.fullName %>" />
+      </a>
+      <% } %>
+      <button
+        class="navbar__toggle"
+        id="navToggle"
+        type="button"
+        aria-controls="navMenu"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <div class="navbar__menu" id="navMenu">
+      <ul class="navbar__links">
+        <li>
+          <a class="navbar__link is-active" aria-current="page" href="/">Home</a>
+        </li>
+        <% if (locals.user) { %>
+        <li>
+          <a class="navbar__link" href="/blog/add-new">Add Blog</a>
+        </li>
+        <li>
+          <a class="navbar__link" href="/blog/user/<%= user._id %>">My Blogs</a>
+        </li>
+        <li class="dropdown">
+          <a
+            class="navbar__link dropdown__toggle"
+            href="#"
+            role="button"
+            aria-expanded="false"
+          >
+            <%= user.fullName %>
+          </a>
+          <ul class="dropdown__menu">
+            <li><a class="dropdown__item" href="/user/logout">Logout</a></li>
+          </ul>
+        </li>
+        <% } else { %>
+        <li>
+          <a class="navbar__link" href="/user/signup">Create Account</a>
+        </li>
+        <li>
+          <a class="navbar__link" href="/user/login">Login</a>
+        </li>
+        <% } %>
+      </ul>
+    </div>
+  </div>
+</nav>

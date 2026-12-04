@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <%- include("./partials/head") %>
+    <title>Add blog</title>
+  </head>
+  <body>
+    <%- include("./partials/navbar") %>
+
+    <main class="page page--narrow">
+      <div class="form-card">
+        <h1 class="form-card__title">Write a new blog</h1>
+        <p class="form-card__subtitle">Share your story with the community.</p>
+        <form action="/blog/add-new" method="POST" enctype="multipart/form-data">
+          <div class="form-group">
+            <label for="coverImage" class="form-label">Blog Image</label>
+            <input
+              class="form-control"
+              type="file"
+              id="coverImage"
+              name="coverImage"
+              aria-disabled="coverImage"
+            />
+          </div>
+          <div class="form-group">
+            <label for="title" class="form-label">Title</label>
+            <input
+              type="text"
+              class="form-control"
+              id="title"
+              aria-describedby="title"
+              name="title"
+              placeholder="Give your blog a title"
+            />
+          </div>
+          <div class="form-group">
+            <label for="body" class="form-label">Body</label>
+            <textarea class="form-control" id="body" name="body" placeholder="Start writing..."></textarea>
+          </div>
+          <% if (locals.msg) { %>
+            <div class="alert alert--error" role="alert">
+                <%= msg %>
+            </div>
+          <% } %>
+          <button type="submit" class="btn btn--primary btn--block">Add Blog</button>
+        </form>
+      </div>
+    </main>
+
+    <%- include("./partials/footer") %>
+    <%- include("./partials/scripts") %>
+  </body>
+</html>

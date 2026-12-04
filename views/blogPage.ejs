@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <%- include("./partials/head") %>
+    <title>Dashboard</title>
+  </head>
+  <body>
+    <%- include("./partials/navbar") %>
+    <main class="page page--article">
+      <div class="article">
+        <img class="article__cover" src="<%= blog.coverImageURL %>" alt="blog-image" />
+        <h1 class="article__title"><%= blog.title %></h1>
+        <div class="article__body">
+          <p><%= blog.body %></p>
+        </div>
+      </div>
+      <div class="author">
+        <h4 class="author__label">Created By :</h4>
+        <div class="author__info">
+          <img class="avatar" src="<%= blog.createdBy.profileImage %>" alt="profile picture" />
+          <p><%= blog.createdBy.fullName %></p>
+        </div>
+      </div>
+      <% if (locals.user) { %>
+        <%- include("./partials/comments") %>
+      <% } %>
+    </main>
+    <%- include("./partials/footer") %>
+    <%- include("./partials/scripts") %>
+  </body>
+</html>
