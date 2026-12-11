@@ -1,5 +1,5 @@
 const JWT = require("jsonwebtoken");
-const secret = "&ad$anta01";
+const secret = process.env.JWT_SECRET;
 
 const createUserToken = (user) => {
   const payload = {

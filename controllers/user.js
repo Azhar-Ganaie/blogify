@@ -8,19 +8,25 @@ async function handelUserSignup(req, res) {
       msg: "Please fill all the given fields.",
     });
   }
+  if (password.length < 8) {
+    return res.render("signup", {
+      msg: "Password must be 8 characters or more",
+    });
+  }
   const user = await User.findOne({ email });
   if (user) {
     return res.render("signup", {
       msg: "User already exist with the given email ! Please Login ...",
     });
   }
-  await User.create({
+  const newUser = await User.create({
     fullName,
     email,
     password,
     profileImage: `/images/${req.file.filename}`,
   });
-  return res.redirect("/user/login");
+  const token = createUserToken(newUser);
+  return res.cookie("token", token).redirect("/");
 }
 
 async function handelUserLogin(req, res) {
